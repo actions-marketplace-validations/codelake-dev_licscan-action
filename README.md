@@ -2,10 +2,13 @@
 
 > Official GitHub Action for [**licscan**](https://github.com/licscan/licscan) — open-source license & compliance scanner for modern codebases.
 
+[![Tests](https://github.com/licscan/licscan-action/actions/workflows/test.yml/badge.svg)](https://github.com/licscan/licscan-action/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Marketplace](https://img.shields.io/badge/marketplace-licscan-blue?logo=github)](https://github.com/marketplace/actions/licscan)
 
 Scan a PR for dependency licenses. Enforce a policy. Post a Markdown report as a PR comment. Optionally emit EU CRA evidence (PDF + JSON) as an artefact.
+
+[Documentation](https://docs.licscan.dev/ci-cd/) · [LicScan CLI](https://github.com/licscan/licscan) · [Marketplace](https://github.com/marketplace/actions/licscan)
 
 ```yaml
 - uses: licscan/licscan-action@v1
@@ -45,7 +48,7 @@ By default the action:
 ```yaml
 - uses: licscan/licscan-action@v1
   with:
-    version: v0.11.0
+    version: v0.19.1
 ```
 
 ### Scan a sub-directory
@@ -73,7 +76,7 @@ By default the action:
     cra-output: ./compliance/cra-evidence
 ```
 
-Both `cra-evidence.pdf` and `cra-sbom.cdx.json` are written to `cra-output/` and uploaded with the report artefact. Set manufacturer + product details in `.licscan.yml` — see the [licscan README](https://github.com/licscan/licscan#eu-cra-compliance-mode).
+Both `cra-evidence.pdf` and `cra-sbom.cdx.json` are written to `cra-output/` and uploaded with the report artefact. Set manufacturer + product details in `.licscan.yml` — see the [CRA documentation](https://docs.licscan.dev/cra/).
 
 ### Skip PR commenting (run on push)
 
@@ -90,8 +93,8 @@ Both `cra-evidence.pdf` and `cra-sbom.cdx.json` are written to `cra-output/` and
 | Name | Default | Description |
 |---|---|---|
 | `path` | `.` | Project directory to scan |
-| `version` | `latest` | licscan version to install (e.g. `v0.11.0` or `latest`) |
-| `format` | `table` | Format printed to the workflow log (`table`, `json`, `html`, `cyclonedx`, `spdx`, `markdown`). The markdown PR comment + artefact are produced regardless. |
+| `version` | `latest` | licscan version to install (e.g. `v0.19.1` or `latest`) |
+| `format` | `table` | Format printed to the workflow log (`table`, `json`, `html`, `cyclonedx`, `spdx`, `markdown`, `sarif`, `junit`). The markdown PR comment + artefact are produced regardless. |
 | `fail-on-violation` | `true` | Exit non-zero on policy deny (CI mode) |
 | `pr-comment` | `true` | Post the markdown report as a PR comment (only on `pull_request` events) |
 | `cra` | `false` | Emit EU CRA evidence (PDF + CycloneDX JSON) into `cra-output` |
