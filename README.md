@@ -1,6 +1,6 @@
 # licscan-action
 
-> Official GitHub Action for [**licscan**](https://github.com/codelake-dev/licscan) — open-source license & compliance scanner for modern codebases.
+> Official GitHub Action for [**licscan**](https://github.com/licscan/licscan) — open-source license & compliance scanner for modern codebases.
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Marketplace](https://img.shields.io/badge/marketplace-licscan-blue?logo=github)](https://github.com/marketplace/actions/licscan)
@@ -8,7 +8,7 @@
 Scan a PR for dependency licenses. Enforce a policy. Post a Markdown report as a PR comment. Optionally emit EU CRA evidence (PDF + JSON) as an artefact.
 
 ```yaml
-- uses: codelake-dev/licscan-action@v1
+- uses: licscan/licscan-action@v1
 ```
 
 ---
@@ -28,7 +28,7 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
-      - uses: codelake-dev/licscan-action@v1
+      - uses: licscan/licscan-action@v1
 ```
 
 By default the action:
@@ -43,7 +43,7 @@ By default the action:
 ### Pin a specific licscan version
 
 ```yaml
-- uses: codelake-dev/licscan-action@v1
+- uses: licscan/licscan-action@v1
   with:
     version: v0.11.0
 ```
@@ -51,7 +51,7 @@ By default the action:
 ### Scan a sub-directory
 
 ```yaml
-- uses: codelake-dev/licscan-action@v1
+- uses: licscan/licscan-action@v1
   with:
     path: ./services/api
 ```
@@ -59,7 +59,7 @@ By default the action:
 ### Don't fail the build — report only
 
 ```yaml
-- uses: codelake-dev/licscan-action@v1
+- uses: licscan/licscan-action@v1
   with:
     fail-on-violation: false
 ```
@@ -67,18 +67,18 @@ By default the action:
 ### Generate EU CRA evidence
 
 ```yaml
-- uses: codelake-dev/licscan-action@v1
+- uses: licscan/licscan-action@v1
   with:
     cra: true
     cra-output: ./compliance/cra-evidence
 ```
 
-Both `cra-evidence.pdf` and `cra-sbom.cdx.json` are written to `cra-output/` and uploaded with the report artefact. Set manufacturer + product details in `.licscan.yml` — see the [licscan README](https://github.com/codelake-dev/licscan#eu-cra-compliance-mode).
+Both `cra-evidence.pdf` and `cra-sbom.cdx.json` are written to `cra-output/` and uploaded with the report artefact. Set manufacturer + product details in `.licscan.yml` — see the [licscan README](https://github.com/licscan/licscan#eu-cra-compliance-mode).
 
 ### Skip PR commenting (run on push)
 
 ```yaml
-- uses: codelake-dev/licscan-action@v1
+- uses: licscan/licscan-action@v1
   with:
     pr-comment: false
 ```
@@ -162,7 +162,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - uses: codelake-dev/licscan-action@v1
+      - uses: licscan/licscan-action@v1
         with:
           cra: true
           cra-output: ./cra-evidence
@@ -178,7 +178,7 @@ jobs:
 
 ```yaml
 - id: licscan
-  uses: codelake-dev/licscan-action@v1
+  uses: licscan/licscan-action@v1
   with:
     fail-on-violation: false
 
